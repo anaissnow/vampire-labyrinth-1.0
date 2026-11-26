@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://iirjrbsrgv8"]
 
 [ext_resource type="PackedScene" uid="uid://s3xoeo8wwnoa" path="res://scenes/player_characters/hunter.tscn" id="1_jbqir"]
+[ext_resource type="PackedScene" uid="uid://65wpjj810suy" path="res://scenes/levels/walls.tscn" id="1_yautc"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_48ne7"]
+[ext_resource type="Script" uid="uid://bhexx6mj1xv3q" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_2d.gd" id="3_v45ci"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_48ne7"]
+
+[sub_resource type="Resource" id="Resource_6xh4u"]
+script = ExtResource("4_48ne7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(2285, 1668)
 
 [node name="TestLevel" type="Node2D" unique_id=1125749559]
 
@@ -11,16 +21,69 @@ custom_minimum_size = Vector2(1300, 800)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -78.0
-offset_top = -83.0
-offset_right = 1222.0
-offset_bottom = 717.0
+offset_left = -572.0
+offset_top = -524.0
+offset_right = 1716.0
+offset_bottom = 1158.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.29561347, 0.15082917, 0.068923056, 1)
-metadata/_edit_lock_ = true
 
 [node name="Walls" type="Node" parent="." unique_id=572755282]
 
+[node name="walls" parent="Walls" unique_id=1660524131 instance=ExtResource("1_yautc")]
+position = Vector2(201, 34)
+
+[node name="StaticBody2D" parent="Walls" unique_id=199535458 instance=ExtResource("1_yautc")]
+position = Vector2(544, 118)
+rotation = 1.5707964
+
+[node name="StaticBody2D2" parent="Walls" unique_id=1547813814 instance=ExtResource("1_yautc")]
+position = Vector2(202, 358)
+
+[node name="StaticBody2D3" parent="Walls" unique_id=631836402 instance=ExtResource("1_yautc")]
+position = Vector2(372, 528)
+rotation = 1.5707964
+
+[node name="StaticBody2D4" parent="Walls" unique_id=285891663 instance=ExtResource("1_yautc")]
+position = Vector2(544, 448)
+rotation = 1.5707964
+
 [node name="Hunter" parent="." unique_id=124513028 instance=ExtResource("1_jbqir")]
-position = Vector2(227, 154)
+position = Vector2(234, 267)
+speed = 300.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1975090205]
+physics_interpolation_mode = 1
+top_level = true
+position = Vector2(234, 267)
+limit_left = -574
+limit_top = -518
+limit_right = 1711
+limit_bottom = 1150
+
+[node name="PhantomCameraHost" type="Node" parent="Camera2D" unique_id=1067081695]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("3_48ne7")
+
+[node name="PhantomCamera2D" type="Node2D" parent="." unique_id=1249184813 node_paths=PackedStringArray("follow_target")]
+top_level = true
+position = Vector2(234, 267)
+script = ExtResource("3_v45ci")
+follow_mode = 5
+follow_target = NodePath("../Hunter")
+tween_resource = SubResource("Resource_6xh4u")
+follow_damping = true
+follow_damping_value = Vector2(0.6, 0.6)
+dead_zone_width = Vector2(0.3, 0.3)
+dead_zone_height = Vector2(0.3, 0.3)
+limit_target = NodePath("../camera_bounds/collision")
+metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
+
+[node name="camera_bounds" type="Area2D" parent="." unique_id=1326523192]
+
+[node name="collision" type="CollisionShape2D" parent="camera_bounds" unique_id=3366144]
+position = Vector2(568.5, 316)
+shape = SubResource("RectangleShape2D_g4v7s")
+disabled = true
