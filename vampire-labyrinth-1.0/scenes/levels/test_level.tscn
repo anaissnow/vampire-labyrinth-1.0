@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://iirjrbsrgv8"]
+
+[ext_resource type="PackedScene" uid="uid://s3xoeo8wwnoa" path="res://scenes/player_characters/hunter.tscn" id="1_jbqir"]
+
+[node name="TestLevel" type="Node2D" unique_id=1125749559]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=254573491]
+
+[node name="Ground" type="ColorRect" parent="." unique_id=921816592]
+custom_minimum_size = Vector2(1300, 800)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -78.0
+offset_top = -83.0
+offset_right = 1222.0
+offset_bottom = 717.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.29561347, 0.15082917, 0.068923056, 1)
+metadata/_edit_lock_ = true
+
+[node name="Walls" type="Node" parent="." unique_id=572755282]
+
+[node name="Hunter" parent="." unique_id=124513028 instance=ExtResource("1_jbqir")]
+position = Vector2(227, 154)

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://s3xoeo8wwnoa"]
+
+[ext_resource type="Texture2D" uid="uid://cvxkc1jmaoi33" path="res://icon.svg" id="1_ga0bs"]
+[ext_resource type="Script" uid="uid://dj3rean437avq" path="res://scripts/hunter.gd" id="1_y0nww"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 33.24154
+
+[node name="Hunter" type="CharacterBody2D" unique_id=124513028]
+top_level = true
+z_index = 1
+y_sort_enabled = true
+motion_mode = 1
+script = ExtResource("1_y0nww")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=193492818]
+scale = Vector2(0.53125, 0.53124994)
+texture = ExtResource("1_ga0bs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=622633788]
+shape = SubResource("CircleShape2D_g4v7s")
