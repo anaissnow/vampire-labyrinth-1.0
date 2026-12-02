@@ -3,13 +3,41 @@ extends Node
 class_name WalkerGenerator
 
 const TILE_DATA: Dictionary = {
-	"floor": {
-		"source_id": 0,
-		"atlas_coords": Vector2i(0,4)
+	"floor_middle_left": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(0,1)
 	},
-	"wall": {
-		"source_id": 0,
-		"atlas_coords": Vector2i(4,0)
+	"floor_middle_empty": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(1,1)
+	},
+	"floor_middle_right": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(2,1)
+	},
+	"floor_bottom_left": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(0,2)
+	},
+	"floor_bottom_center": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(1,2)
+	},
+	"floor_bottom_right": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(2,2)
+	},
+	"wall_left_corner": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(0,0)
+	},
+	"wall_middle": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(1,0)
+	},
+	"wall_right_corner": {
+		"source_id": 1,
+		"atlas_coords": Vector2i(2,0)
 	}
 }
 
@@ -29,8 +57,8 @@ func generate_map() -> void:
 		gen_seed = randi()
 	seed(gen_seed)
 	tilemap_layer.clear()
-	draw_tile_rect(map_dimensions, TILE_DATA.wall.source_id, TILE_DATA.wall.atlas_coords)
-	draw_walker_generation(map_dimensions, boundary_padding, TILE_DATA.floor.source_id, TILE_DATA.floor.atlas_coords)
+	draw_tile_rect(map_dimensions, TILE_DATA.wall_middle.source_id, TILE_DATA.wall_middle.atlas_coords)
+	draw_walker_generation(map_dimensions, boundary_padding, TILE_DATA.floor_middle_empty.source_id, TILE_DATA.floor_middle_empty.atlas_coords)
 
 func draw_tile_rect(dimensions: Vector2i, source_id: int, atlas_coords: Vector2i) -> void:
 	for x in range(dimensions.x):
