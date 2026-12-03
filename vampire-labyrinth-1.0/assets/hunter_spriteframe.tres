@@ -1,0 +1,49 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://cqplqehwag78o"]
+
+[ext_resource type="Texture2D" uid="uid://0hj2xnplcs0w" path="res://assets/tilesets/roguelikeChar_transparent.png" id="1_tlnkv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0nww"]
+atlas = ExtResource("1_tlnkv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gs8am"]
+atlas = ExtResource("1_tlnkv")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xa24"]
+atlas = ExtResource("1_tlnkv")
+region = Rect2(51, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tlnkv"]
+atlas = ExtResource("1_tlnkv")
+region = Rect2(187, 17, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0nww")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gs8am")
+}],
+"loop": 1,
+"name": &"body",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xa24")
+}],
+"loop": 1,
+"name": &"pants",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tlnkv")
+}],
+"loop": 1,
+"name": &"top",
+"speed": 5.0
+}]

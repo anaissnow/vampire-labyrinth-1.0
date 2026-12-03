@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0qjqddx7g7mu"
-path="res://.godot/imported/vampire_labyrinth_tileset.png-4fc84f10270c9182eeb680b01894adcf.ctex"
+uid="uid://rekx1jot0tam"
+path="res://.godot/imported/roguelikeIndoor_transparent.png-493a0e8414c7ccbe37d2dfe22190b89b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/vampire_labyrinth_tileset.png"
-dest_files=["res://.godot/imported/vampire_labyrinth_tileset.png-4fc84f10270c9182eeb680b01894adcf.ctex"]
+source_file="res://assets/tilesets/roguelikeIndoor_transparent.png"
+dest_files=["res://.godot/imported/roguelikeIndoor_transparent.png-493a0e8414c7ccbe37d2dfe22190b89b.ctex"]
 
 [params]
 
