@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://dj3rean437avq" path="res://scripts/hunter.gd" id="1_y0nww"]
 [ext_resource type="SpriteFrames" uid="uid://cqplqehwag78o" path="res://assets/hunter_spriteframe.tres" id="2_y0nww"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 4.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dnnkh"]
+radius = 5.0
+height = 24.0
 
 [node name="Hunter" type="CharacterBody2D" unique_id=124513028]
 top_level = true
@@ -13,21 +14,12 @@ y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_y0nww")
 
-[node name="Body" type="AnimatedSprite2D" parent="." unique_id=501181304]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=501181304]
 scale = Vector2(0.53125, 0.53124994)
 sprite_frames = ExtResource("2_y0nww")
-animation = &"body"
-
-[node name="Bottom" type="AnimatedSprite2D" parent="." unique_id=2064852603]
-scale = Vector2(0.531, 0.531)
-sprite_frames = ExtResource("2_y0nww")
-animation = &"pants"
-
-[node name="Top" type="AnimatedSprite2D" parent="." unique_id=66058112]
-scale = Vector2(0.531, 0.531)
-sprite_frames = ExtResource("2_y0nww")
-animation = &"top"
+animation = &"idle_right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=622633788]
-shape = SubResource("CircleShape2D_g4v7s")
+position = Vector2(0, 3)
+shape = SubResource("CapsuleShape2D_dnnkh")
 debug_color = Color(0.44160944, 0.514357, 0.81370556, 0.41960785)

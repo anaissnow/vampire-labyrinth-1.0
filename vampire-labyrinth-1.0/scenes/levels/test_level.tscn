@@ -31,7 +31,8 @@ speed = 300.0
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1975090205]
 physics_interpolation_mode = 1
 top_level = true
-position = Vector2(565, 314)
+position = Vector2(234, 267)
+zoom = Vector2(3, 3)
 limit_left = -11
 limit_top = -10
 limit_right = 1925
@@ -48,6 +49,7 @@ position = Vector2(234, 267)
 script = ExtResource("3_v45ci")
 follow_mode = 5
 follow_target = NodePath("../Hunter")
+zoom = Vector2(3, 3)
 tween_resource = SubResource("Resource_6xh4u")
 follow_damping = true
 follow_damping_value = Vector2(0.6, 0.6)
